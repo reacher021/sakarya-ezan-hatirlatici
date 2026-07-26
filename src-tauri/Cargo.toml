@@ -1,0 +1,43 @@
+[package]
+name = "sakarya-ezan-hatirlatici"
+version = "0.1.0"
+description = "Sakarya Ezan Hatırlatıcı"
+authors = ["Sakarya Ezan Hatırlatıcı"]
+edition = "2021"
+
+[lib]
+name = "sakarya_ezan_hatirlatici_lib"
+# cdylib omitted: MinGW hits PE "export ordinal too large" on Windows desktop builds.
+# Mobile (iOS/Android) would need cdylib; this app is Windows tray-only.
+crate-type = ["staticlib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-opener = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-autostart = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "blocking"] }
+chrono = { version = "0.4", features = ["serde", "clock"] }
+chrono-tz = "0.10"
+dirs = "6"
+thiserror = "2"
+parking_lot = "0.12"
+log = "0.4"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+  "Win32_Media_Audio",
+  "Win32_Media_Audio_Endpoints",
+  "Win32_System_Com",
+  "Win32_UI_Shell_PropertiesSystem",
+] }
+
+# Production embeds frontendDist. `tauri dev` disables default features so cfg(dev)/devUrl works.
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

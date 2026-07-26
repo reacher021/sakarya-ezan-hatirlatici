@@ -1,0 +1,173 @@
+:root {
+  color-scheme: light;
+  --bg: #f3efe6;
+  --bg-accent: #e7efea;
+  --ink: #1d2a24;
+  --muted: #5b6b63;
+  --line: #d5ddd7;
+  --brand: #14523f;
+  --brand-soft: #dce8e2;
+  --warn: #8a4b12;
+  --card: #fffdf8;
+  --shadow: 0 10px 30px rgba(29, 42, 36, 0.08);
+  font-family: "Segoe UI", "Candara", "Calibri", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(20, 82, 63, 0.12), transparent 40%),
+    linear-gradient(160deg, var(--bg), var(--bg-accent));
+}
+
+#app {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 18px 16px 28px;
+}
+
+.shell {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.topbar {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #fff, #f7faf8);
+}
+
+.topbar button,
+.actions button,
+.ghost {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.topbar button.active,
+.actions button.primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: white;
+}
+
+.panel {
+  padding: 18px 16px 20px;
+}
+
+.brand {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--brand);
+}
+
+.subtitle,
+.meta,
+.hint,
+.status {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.prayer-list {
+  list-style: none;
+  margin: 16px 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.prayer-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--brand-soft);
+}
+
+.prayer-list li.disabled {
+  opacity: 0.55;
+}
+
+.prayer-list strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.05rem;
+}
+
+.section {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.section h2 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.field label {
+  font-size: 0.92rem;
+}
+
+.field input[type="number"],
+.field select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  background: white;
+}
+
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.status {
+  margin-top: 12px;
+  min-height: 1.2em;
+}
+
+.status.error {
+  color: var(--warn);
+}
+
+.status.ok {
+  color: var(--brand);
+}
